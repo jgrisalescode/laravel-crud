@@ -17,6 +17,7 @@
                         <h3 class="font-bold leading-4 text-on-surface-strong dark:text-on-surface-dark-strong">
                             {{ $article->author->name }}
                         </h3>
+                        <span class="text-xs">{{ $article->author->email }}</span>
                     </div>
                 </div>
 
@@ -30,10 +31,24 @@
                     </span>
                 @endif
             </div>
-            <div class="mt-4">
+            <div class="flex items-center mt-4 space-x-3">
                 <a href="{{ route('articles.edit', $article) }}" class="font-medium text-primary underline-offset-2 hover:underline focus:underline focus:outline-hidden dark:text-primary-dark">
                     Edit
                 </a>
+                <form
+                    method="POST"
+                    action="{{ route('articles.destroy', $article) }}"
+                    onsubmit="return confirm('Are you sure you want to delete this article?')"
+                >
+                    @csrf
+                    @method('DELETE')
+                    <button 
+                        type="submit"
+                        class="cursor-pointer font-medium text-danger underline-offset-2 hover:underline focus:underline focus:outline-hidden dark:text-primary-dark"
+                    >
+                        Delete
+                    </button>
+                </form>
             </div>
         </article>
     </div>
